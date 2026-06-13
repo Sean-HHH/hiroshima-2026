@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 廣島六日行 · Sean & 旅伴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0C2340;
+    --navy-mid: #1a3a5c;
+    --crimson: #8B1A1A;
+    --crimson-light: #C0392B;
+    --sand: #F5ECD7;
+    --sand-dark: #E8D5B0;
+    --cream: #FAF8F3;
+    --warm-gray: #6B6560;
+    --border: #DDD0B8;
+    --white: #FFFFFF;
+    --day1: #2C5F8A;
+    --day2: #2E7D5E;
+    --day3: #8B4513;
+    --day4: #5B4A8A;
+    --day5: #2E6B7A;
+    --day6: #5A5A5A;
+    --alert: #7B1F1F;
+    --alert-bg: #FDF2F2;
+    --alert-border: #C0392B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.7;
+  }
+
+  /* ── STICKY NAV ── */
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(12, 35, 64, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 1.5rem;
+  }
+  .topnav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; gap: 0.25rem;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .topnav a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em;
+    padding: 0.85rem 0.75rem; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .topnav a:hover { color: var(--sand); border-bottom-color: var(--sand); }
+  .topnav-brand {
+    font-family: 'Noto Serif JP', serif;
+    color: var(--sand) !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    margin-right: 0.5rem;
+    border-bottom: none !important;
+  }
+  .nav-sep { color: rgba(255,255,255,0.2); padding: 0 0.1rem; font-size: 0.7rem; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 88dvh; display: flex; flex-direction: column;
+    justify-content: flex-end; align-items: flex-start;
+    padding: 4rem 2rem 4rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(135deg,
+      #0C2340 0%, #1a3a5c 30%, #2C5F8A 55%, #8B4513 80%, #C0392B 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; z-index: 1; opacity: 0.07;
+    background-image:
+      radial-gradient(circle at 20% 50%, #fff 1px, transparent 1px),
+      radial-gradient(circle at 80% 20%, #fff 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  /* Torii gate SVG overlay */
+  .hero-torii {
+    position: absolute; right: 5%; bottom: 0; z-index: 2;
+    opacity: 0.12; width: min(340px, 40vw);
+  }
+  .hero-wave {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  }
+  .hero-content {
+    position: relative; z-index: 3;
+    max-width: 1100px; width: 100%; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px; padding: 0.35rem 1rem;
+    color: var(--sand); font-size: 0.8rem; letter-spacing: 0.1em;
+    margin-bottom: 1.25rem; font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700; color: var(--white);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--sand); }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .hero-badge {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.85); font-size: 0.9rem;
+  }
+  .hero-badge strong { color: var(--sand); }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px; padding: 0.3rem 0.9rem;
+    color: rgba(255,255,255,0.9); font-size: 0.78rem;
+  }
+
+  /* ── ALERT ── */
+  .alert-banner {
+    background: var(--alert-bg);
+    border-left: 4px solid var(--alert-border);
+    border-bottom: 1px solid #F5C6C6;
+    padding: 1rem 2rem;
+  }
+  .alert-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .alert-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .alert-title {
+    font-weight: 700; color: var(--alert);
+    font-size: 0.95rem; margin-bottom: 0.25rem;
+  }
+  .alert-body { font-size: 0.85rem; color: #5a2020; line-height: 1.6; }
+  .alert-body strong { color: var(--alert); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+  .section { padding: 3.5rem 0; }
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.4rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+  .section-sub {
+    font-size: 0.88rem; color: var(--warm-gray);
+    margin-bottom: 2rem;
+  }
+
+  /* ── ROUTE OVERVIEW ── */
+  .route-map {
+    background: var(--navy);
+    border-radius: 16px; padding: 2rem;
+    margin-bottom: 3rem; overflow: hidden; position: relative;
+  }
+  .route-map-bg {
+    position: absolute; inset: 0; opacity: 0.05;
+    background: repeating-linear-gradient(
+      45deg, #fff, #fff 1px, transparent 1px, transparent 20px
+    );
+  }
+  .route-title {
+    font-family: 'Noto Serif JP', serif;
+    color: var(--sand); font-size: 1rem;
+    letter-spacing: 0.08em; margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .route-flow {
+    display: flex; align-items: center; flex-wrap: wrap;
+    gap: 0; position: relative; z-index: 1;
+  }
+  .route-node {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.4rem;
+  }
+  .route-dot {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(245,236,215,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .route-dot.main { background: rgba(192,57,43,0.3); border-color: #C0392B; }
+  .route-dot.highlight { background: rgba(139,26,26,0.6); border-color: #E74C3C; }
+  .route-label { color: rgba(255,255,255,0.85); font-size: 0.72rem; text-align: center; max-width: 70px; line-height: 1.3; }
+  .route-label strong { color: var(--sand); display: block; font-size: 0.78rem; }
+  .route-arrow {
+    color: rgba(255,255,255,0.3); font-size: 1rem;
+    padding: 0 0.4rem; margin-bottom: 1.6rem;
+  }
+  .route-spokes {
+    display: flex; align-items: flex-start; gap: 0.5rem;
+    position: relative; z-index: 1; margin-top: 1.25rem;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem;
+  }
+  .route-spoke-item {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 0.4rem 0.75rem;
+    color: rgba(255,255,255,0.75); font-size: 0.75rem;
+  }
+
+  /* ── GANTT / CALENDAR VIEW ── */
+  .gantt-wrap { background: var(--white); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 2rem; }
+  .gantt-header {
+    display: grid; grid-template-columns: 100px repeat(6, 1fr);
+    background: var(--navy); color: var(--sand);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;
+  }
+  .gantt-cell { padding: 0.6rem 0.5rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.08); }
+  .gantt-cell:last-child { border-right: none; }
+  .gantt-row { display: grid; grid-template-columns: 100px repeat(6, 1fr); border-top: 1px solid var(--border); }
+  .gantt-label { padding: 0.55rem 0.75rem; font-size: 0.75rem; color: var(--warm-gray); font-weight: 600; display: flex; align-items: center; background: var(--cream); }
+  .gantt-bar-cell { padding: 0.35rem 0.2rem; display: flex; align-items: center; justify-content: center; }
+  .gantt-bar {
+    border-radius: 6px; padding: 0.2rem 0.5rem;
+    font-size: 0.7rem; font-weight: 600; color: white;
+    text-align: center; width: 100%; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .gantt-bar.crit { background: linear-gradient(90deg, var(--crimson-light), #E74C3C); }
+  .bar-d1 { background: var(--day1); }
+  .bar-d2 { background: var(--day2); }
+  .bar-d3 { background: #8B4513; }
+  .bar-d4 { background: var(--day4); }
+  .bar-d5 { background: var(--day5); }
+  .bar-d6 { background: var(--day6); }
+
+  /* ── DAY CARDS ── */
+  .day-card {
+    background: var(--white); border-radius: 16px;
+    border: 1px solid var(--border); overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(12,35,64,0.06);
+  }
+  .day-header {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .day-header::after {
+    content: ''; position: absolute;
+    right: -20px; top: -20px;
+    width: 120px; height: 120px; border-radius: 50%;
+    opacity: 0.06; background: currentColor;
+  }
+  .day-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.5rem; font-weight: 700; line-height: 1;
+    opacity: 0.15; position: absolute; right: 1rem; bottom: -0.2rem;
+    letter-spacing: -0.04em;
+  }
+  .day-badge {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+    background: rgba(255,255,255,0.2);
+  }
+  .day-title-wrap { flex: 1; }
+  .day-date { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; opacity: 0.85; }
+  .day-title { font-family: 'Noto Serif JP', serif; font-size: 1.15rem; font-weight: 700; color: white; }
+  .day-subtitle { font-size: 0.78rem; opacity: 0.8; color: white; }
+
+  .d1 .day-header { background: linear-gradient(135deg, #1a3a5c, var(--day1)); color: white; }
+  .d2 .day-header { background: linear-gradient(135deg, #1a5c3a, var(--day2)); color: white; }
+  .d3 .day-header { background: linear-gradient(135deg, #5c2d10, var(--day3)); color: white; }
+  .d4 .day-header { background: linear-gradient(135deg, #3d2f5c, var(--day4)); color: white; }
+  .d5 .day-header { background: linear-gradient(135deg, #1a4a5c, var(--day5)); color: white; }
+  .d6 .day-header { background: linear-gradient(135deg, #3a3a3a, var(--day6)); color: white; }
+
+  .timeline { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0; }
+  .tl-item {
+    display: grid; grid-template-columns: 70px 28px 1fr;
+    gap: 0 0.75rem; position: relative;
+  }
+  .tl-item:not(:last-child) .tl-line::after {
+    content: ''; position: absolute;
+    left: 50%; top: 28px; bottom: -8px;
+    width: 1px; background: var(--border);
+    transform: translateX(-50%);
+  }
+  .tl-time {
+    font-size: 0.75rem; font-weight: 700; color: var(--warm-gray);
+    padding-top: 0.35rem; text-align: right; letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .tl-line { position: relative; display: flex; justify-content: center; }
+  .tl-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--white); z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; flex-shrink: 0; margin-top: 0.25rem;
+  }
+  .tl-body { padding: 0.25rem 0 1rem 0; }
+  .tl-act { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+  .tl-note { font-size: 0.78rem; color: var(--warm-gray); line-height: 1.5; margin-top: 0.2rem; }
+  .tl-tag {
+    display: inline-flex; align-items: center; gap: 0.25rem;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em;
+    background: var(--sand); color: var(--navy);
+    border-radius: 100px; padding: 0.15rem 0.6rem;
+    margin-top: 0.3rem; border: 1px solid var(--sand-dark);
+  }
+  .tl-highlight {
+    background: linear-gradient(135deg, #FFF8E7, #FDECD0);
+    border: 1px solid #F0C87A;
+    border-radius: 10px; padding: 0.6rem 0.85rem;
+    margin-top: 0.25rem;
+  }
+  .tl-highlight-label { font-size: 0.7rem; font-weight: 700; color: #8B6914; letter-spacing: 0.06em; }
+  .tl-highlight-text { font-size: 0.82rem; color: #5a4010; }
+
+  .day-note {
+    margin: 0 1.5rem 1.25rem;
+    background: var(--cream); border-left: 3px solid var(--border);
+    border-radius: 0 8px 8px 0; padding: 0.75rem 1rem;
+    font-size: 0.82rem; color: var(--warm-gray); line-height: 1.6;
+  }
+  .day-note strong { color: var(--navy); }
+
+  /* ── HOTEL CARDS ── */
+  .hotel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .hotel-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(12,35,64,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .hotel-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(12,35,64,0.1); }
+  .hotel-top { padding: 1.25rem 1.25rem 0; }
+  .hotel-badge-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+  .hotel-badge {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+    border-radius: 100px; padding: 0.25rem 0.75rem;
+  }
+  .badge-green { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+  .badge-blue { background: #E3F2FD; color: #1565C0; border: 1px solid #90CAF9; }
+  .badge-amber { background: #FFF8E1; color: #F57F17; border: 1px solid #FFE082; }
+  .hotel-star { color: #F59E0B; font-size: 0.75rem; letter-spacing: 0.08em; }
+  .hotel-name { font-family: 'Noto Serif JP', serif; font-size: 1rem; font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: 0.3rem; }
+  .hotel-area { font-size: 0.78rem; color: var(--warm-gray); margin-bottom: 0.75rem; }
+  .hotel-price { font-size: 1.4rem; font-weight: 700; color: var(--crimson-light); font-family: 'Noto Serif JP', serif; }
+  .hotel-price-unit { font-size: 0.75rem; color: var(--warm-gray); font-weight: 400; font-family: 'Noto Sans JP', sans-serif; }
+  .hotel-divider { height: 1px; background: var(--border); margin: 1rem 0; }
+  .hotel-pros-cons { padding: 0 1.25rem 1.25rem; }
+  .pros-cons-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: var(--warm-gray); margin-bottom: 0.5rem; }
+  .pros-list, .cons-list { list-style: none; }
+  .pros-list li, .cons-list li {
+    font-size: 0.8rem; line-height: 1.5;
+    padding: 0.15rem 0; display: flex; gap: 0.4rem;
+  }
+  .pros-list li::before { content: '＋'; color: #2E7D32; font-weight: 700; flex-shrink: 0; }
+  .cons-list li::before { content: '－'; color: #C62828; font-weight: 700; flex-shrink: 0; }
+  .hotel-verdict {
+    margin: 0 1.25rem 1.25rem;
+    background: var(--cream); border-radius: 8px;
+    padding: 0.6rem 0.85rem; font-size: 0.8rem; color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .hotel-verdict strong { color: var(--crimson); }
+
+  /* ── TRANSPORT TABLE ── */
+  .transport-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .transport-table th {
+    background: var(--navy); color: var(--sand);
+    padding: 0.75rem 1rem; font-size: 0.75rem;
+    font-weight: 600; letter-spacing: 0.06em; text-align: left;
+  }
+  .transport-table td { padding: 0.75rem 1rem; font-size: 0.82rem; vertical-align: top; border-top: 1px solid var(--border); background: var(--white); }
+  .transport-table tr:nth-child(even) td { background: #FAFAF8; }
+  .route-chip {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    background: var(--navy); color: var(--sand);
+    border-radius: 6px; padding: 0.2rem 0.6rem;
+    font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+  }
+  .cost-chip {
+    display: inline-block;
+    background: #FFF8E1; color: #856404;
+    border: 1px solid #FFE082; border-radius: 6px;
+    padding: 0.15rem 0.5rem; font-size: 0.75rem; font-weight: 600;
+  }
+  .ok-chip { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; border-radius: 6px; padding: 0.15rem 0.5rem; font-size: 0.72rem; }
+  .no-chip { background: #FFEBEE; color: #B71C1C; border: 1px solid #FFCDD2; border-radius: 6px; padding: 0.15rem 0.5rem; font-size: 0.72rem; }
+
+  /* ── BOOKING PRIORITY ── */
+  .priority-list { display: flex; flex-direction: column; gap: 1rem; }
+  .priority-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem 1.5rem;
+    display: grid; grid-template-columns: 56px 1fr auto;
+    align-items: center; gap: 1rem;
+    box-shadow: 0 1px 6px rgba(12,35,64,0.05);
+    transition: transform 0.2s;
+  }
+  .priority-card:hover { transform: translateX(4px); }
+  .priority-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.3rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .p1 .priority-num { background: #FFEBEE; color: #B71C1C; border: 2px solid #EF9A9A; }
+  .p2 .priority-num { background: #FFF3E0; color: #E65100; border: 2px solid #FFCC80; }
+  .p3 .priority-num { background: #E8F5E9; color: #2E7D32; border: 2px solid #A5D6A7; }
+  .p4 .priority-num { background: var(--cream); color: var(--warm-gray); border: 2px solid var(--border); }
+  .priority-title { font-weight: 700; font-size: 0.95rem; color: var(--navy); margin-bottom: 0.25rem; }
+  .priority-desc { font-size: 0.8rem; color: var(--warm-gray); line-height: 1.5; }
+  .urgency-badge {
+    display: inline-block; border-radius: 100px;
+    padding: 0.3rem 0.8rem; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.06em; white-space: nowrap; flex-shrink: 0;
+  }
+  .urgency-now { background: var(--alert-bg); color: var(--alert); border: 1px solid var(--alert-border); }
+  .urgency-soon { background: #FFF3E0; color: #E65100; border: 1px solid #FFCC80; }
+  .urgency-after { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+  .urgency-later { background: var(--cream); color: var(--warm-gray); border: 1px solid var(--border); }
+
+  /* ── BUDGET ── */
+  .budget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+  .budget-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    text-align: center;
+  }
+  .budget-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .budget-label { font-size: 0.78rem; color: var(--warm-gray); margin-bottom: 0.3rem; }
+  .budget-amount { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; font-weight: 700; color: var(--navy); }
+  .budget-note { font-size: 0.7rem; color: var(--warm-gray); margin-top: 0.2rem; }
+
+  /* ── RISK SECTION ── */
+  .risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .risk-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+  }
+  .risk-title { font-weight: 700; font-size: 0.9rem; color: var(--navy); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+  .risk-body { font-size: 0.8rem; color: var(--warm-gray); line-height: 1.6; }
+  .risk-body strong { color: var(--navy); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy); color: rgba(255,255,255,0.5);
+    padding: 2rem; text-align: center; font-size: 0.8rem; line-height: 1.7;
+    margin-top: 3rem;
+  }
+  .footer strong { color: var(--sand); }
+
+  /* ── PHOTOS ── */
+  .day-photo {
+    width: 100%; height: 220px; overflow: hidden; position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-photo img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    display: block; transition: transform 0.5s ease;
+  }
+  .day-photo:hover img { transform: scale(1.04); }
+  .day-photo-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    height: 220px; border-bottom: 1px solid var(--border);
+  }
+  .day-photo-grid .photo-item { overflow: hidden; }
+  .day-photo-grid .photo-item:first-child { border-right: 2px solid white; }
+  .day-photo-grid .photo-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: transform 0.5s ease;
+  }
+  .day-photo-grid .photo-item:hover img { transform: scale(1.05); }
+  .photo-caption {
+    padding: 0.3rem 1rem; font-size: 0.68rem; color: var(--warm-gray);
+    background: var(--cream); border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem;
+  }
+  .photo-caption a { color: var(--warm-gray); text-decoration: none; opacity: 0.7; }
+  .photo-caption a:hover { opacity: 1; text-decoration: underline; }
+
+  /* ── ATTRACTION GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .gallery-item {
+    position: relative; overflow: hidden; border-radius: 12px;
+    aspect-ratio: 4/3;
+    box-shadow: 0 2px 12px rgba(12,35,64,0.1);
+    cursor: default;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: transform 0.5s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.07); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(12,35,64,0.75) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0.85rem;
+  }
+  .gallery-label {
+    font-family: 'Noto Serif JP', serif;
+    color: white; font-size: 0.88rem; font-weight: 600; line-height: 1.3;
+  }
+  .gallery-day {
+    color: var(--sand); font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.06em; margin-bottom: 0.2rem;
+  }
+  @media (max-width: 640px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid .gallery-item:last-child { display: none; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { padding: 3rem 1.25rem 3rem; min-height: 75dvh; }
+    .hero h1 { font-size: 2rem; }
+    .gantt-wrap { overflow-x: auto; }
+    .gantt-header, .gantt-row { min-width: 600px; }
+    .priority-card { grid-template-columns: 48px 1fr; }
+    .urgency-badge { grid-column: 1 / -1; justify-self: start; }
+    .route-flow { gap: 0.1rem; }
+    .route-label { font-size: 0.65rem; max-width: 56px; }
+    .topnav { padding: 0 0.75rem; }
+    .transport-table { font-size: 0.75rem; }
+    .transport-table th, .transport-table td { padding: 0.6rem 0.65rem; }
+    .section { padding: 2.5rem 0; }
+  }
+  @media (max-width: 480px) {
+    .hotel-grid { grid-template-columns: 1fr; }
+    .budget-grid { grid-template-columns: repeat(2, 1fr); }
+    .risk-grid { grid-template-columns: 1fr; }
+    .hero-meta { gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hotel-card, .priority-card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── STICKY NAV ── -->
+<nav class="topnav" aria-label="主導覽">
+  <div class="topnav-inner">
+    <a href="#hero" class="topnav-brand">廣島六日行</a>
+    <span class="nav-sep">·</span>
+    <a href="#overview">總覽</a>
+    <a href="#day1">7/23</a>
+    <a href="#day2">7/24</a>
+    <a href="#day3">7/25</a>
+    <a href="#day4">7/26</a>
+    <a href="#day5">7/27</a>
+    <a href="#day6">7/28</a>
+    <a href="#hotels">住宿</a>
+    <a href="#transport">交通</a>
+    <a href="#booking">預訂</a>
+    <a href="#budget">費用</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero" aria-label="行程封面">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern" aria-hidden="true"></div>
+
+  <!-- Torii Gate SVG -->
+  <svg class="hero-torii" aria-hidden="true" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="30" y="80" width="20" height="320" fill="white"/>
+    <rect x="250" y="80" width="20" height="320" fill="white"/>
+    <rect x="10" y="70" width="280" height="28" rx="14" fill="white"/>
+    <rect x="20" y="115" width="260" height="20" rx="10" fill="white"/>
+    <rect x="50" y="98" width="20" height="17" fill="white"/>
+    <rect x="230" y="98" width="20" height="17" fill="white"/>
+    <rect x="10" y="50" width="280" height="20" rx="4" fill="white" opacity="0.6"/>
+    <path d="M10 50 Q150 10 290 50" stroke="white" stroke-width="8" fill="none" opacity="0.8"/>
+  </svg>
+
+  <!-- Wave bottom -->
+  <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C360,60 720,20 1080,40 C1260,50 1350,45 1440,40 L1440,60 L0,60 Z" fill="#FAF8F3"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow" aria-label="行程標籤">
+      ✈️ &nbsp;台北 → 廣島 &nbsp;·&nbsp; CI112 / CI113
+    </div>
+    <h1>2026 夏・<span>廣島六日行</span></h1>
+    <div class="hero-meta">
+      <div class="hero-badge">📅 <strong>7/23 – 7/28</strong>&nbsp;6天5夜</div>
+      <div class="hero-badge">🏠 <strong>廣島市區單基地</strong>&nbsp;不換飯店</div>
+      <div class="hero-badge">🎆 <strong>7/25</strong>&nbsp;花火大会</div>
+    </div>
+    <div class="hero-pills" aria-label="行程亮點">
+      <span class="hero-pill">🦌 宮島・嚴島神社</span>
+      <span class="hero-pill">⛵ 大崎下島・御手洗</span>
+      <span class="hero-pill">🚠 尾道・千光寺</span>
+      <span class="hero-pill">☮️ 和平紀念公園</span>
+      <span class="hero-pill">♨️ 天然溫泉（可選）</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── URGENT ALERT ── -->
+<div class="alert-banner" role="alert" aria-live="polite">
+  <div class="alert-inner">
+    <div class="alert-icon" aria-hidden="true">🚨</div>
+    <div>
+      <div class="alert-title">重要提醒：花火席位第一輪截止</div>
+      <div class="alert-body">
+        廣島みなと夢花火大会個人協贊席<strong>第一輪網路募集截至 6/13（今日）23:59</strong>。
+        這是全案最優先預訂項目，若錯過今日，下一輪最早需等 <strong>6/29 起</strong>先到先得。
+        席位選擇：立見席 ¥1,000 → 管椅席 ¥3,300 → 芝生席 B ¥4,000（對雙人自由行最實用）。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── OVERVIEW ── -->
+<div class="container">
+<section class="section" id="overview">
+  <h2 class="section-title">📍 整體策略與路線</h2>
+  <p class="section-sub">廣島單基地・三條放射狀日遊・煙火固定在前半</p>
+
+  <!-- ATTRACTION GALLERY -->
+  <div class="gallery-grid" aria-label="主要景點圖集">
+    <div class="gallery-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Itsukushima_Shrine_Torii_seen_from_the_east_corridor_at_low_tide_-_spring_2019.jpg/1280px-Itsukushima_Shrine_Torii_seen_from_the_east_corridor_at_low_tide_-_spring_2019.jpg"
+           alt="宮島嚴島神社大鳥居近景，退潮時從迴廊望去的景色" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-day">DAY 2 · 7/24</div>
+        <div class="gallery-label">宮島・嚴島神社大鳥居</div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Hiroshima_A-Dome.JPG/1280px-Hiroshima_A-Dome.JPG"
+           alt="廣島和平紀念公園原爆圓頂，從和平公園望去的景色" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-day">DAY 1 · 7/23</div>
+        <div class="gallery-label">和平紀念公園・原爆圓頂</div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/100703-F-0938O-012_Fireworks_at_Yokota.jpg/1280px-100703-F-0938O-012_Fireworks_at_Yokota.jpg"
+           alt="日本花火大会夜空璀璨的煙火" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-day">DAY 3 · 7/25</div>
+        <div class="gallery-label">廣島みなと夢花火大会</div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Hiroshima_castle_view.JPG/1280px-Hiroshima_castle_view.JPG"
+           alt="廣島城天守閣，日本傳統城堡建築" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-day">DAY 3 · 7/25</div>
+        <div class="gallery-label">廣島城天守閣</div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/PEAK%2C_the_observation_deck_at_Senkoji_Park.jpg/1280px-PEAK%2C_the_observation_deck_at_Senkoji_Park.jpg"
+           alt="尾道千光寺公園PEAK展望台俯瞰港口的景色" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-day">DAY 5 · 7/27</div>
+        <div class="gallery-label">尾道・千光寺公園 PEAK</div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/MitaraiFerryTerminal_Osakishimojima_20151230.jpg/1280px-MitaraiFerryTerminal_Osakishimojima_20151230.jpg"
+           alt="大崎下島御手洗渡輪碼頭，保留江戶時代風情的小島港口" loading="lazy">
+      <div class="gallery-overlay">
+        <div class="gallery-day">DAY 4 · 7/26</div>
+        <div class="gallery-label">大崎下島・御手洗港</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="route-map" aria-label="行程路線圖">
+    <div class="route-map-bg" aria-hidden="true"></div>
+    <div class="route-title" aria-hidden="true">✈ 航班路線</div>
+    <div class="route-flow" role="list" aria-label="出發到抵達流程">
+      <div class="route-node" role="listitem">
+        <div class="route-dot main">✈️</div>
+        <div class="route-label"><strong>桃園 TPE</strong>CI112<br>07:15</div>
+      </div>
+      <div class="route-arrow" aria-hidden="true">→</div>
+      <div class="route-node" role="listitem">
+        <div class="route-dot main">🛬</div>
+        <div class="route-label"><strong>廣島 HIJ</strong>抵達<br>10:35</div>
+      </div>
+      <div class="route-arrow" aria-hidden="true">→</div>
+      <div class="route-node" role="listitem">
+        <div class="route-dot highlight">🏨</div>
+        <div class="route-label"><strong>廣島市區</strong>5晚基地<br>不換飯店</div>
+      </div>
+      <div class="route-arrow" aria-hidden="true">→</div>
+      <div class="route-node" role="listitem">
+        <div class="route-dot main">✈️</div>
+        <div class="route-label"><strong>桃園 TPE</strong>CI113<br>13:15</div>
+      </div>
+    </div>
+    <div class="route-spokes" aria-label="三條日遊路線">
+      <div class="route-spoke-item">🦌 宮島（7/24）</div>
+      <div class="route-spoke-item">🎆 花火大会（7/25 晚）</div>
+      <div class="route-spoke-item">⛵ 大崎下島（7/26）</div>
+      <div class="route-spoke-item">🚠 尾道（7/27）</div>
+    </div>
+  </div>
+
+  <!-- Gantt-style calendar -->
+  <div class="gantt-wrap" role="table" aria-label="行程節奏甘特圖">
+    <div class="gantt-header" role="row">
+      <div class="gantt-cell" role="columnheader">類別</div>
+      <div class="gantt-cell" role="columnheader">7/23<br>週四</div>
+      <div class="gantt-cell" role="columnheader">7/24<br>週五</div>
+      <div class="gantt-cell" role="columnheader">7/25<br>週六</div>
+      <div class="gantt-cell" role="columnheader">7/26<br>週日</div>
+      <div class="gantt-cell" role="columnheader">7/27<br>週一</div>
+      <div class="gantt-cell" role="columnheader">7/28<br>週二</div>
+    </div>
+    <div class="gantt-row" role="row">
+      <div class="gantt-label" role="cell">✈ 進出</div>
+      <div class="gantt-bar-cell" role="cell"><div class="gantt-bar bar-d1">CI112 抵達</div></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"><div class="gantt-bar bar-d6">CI113 返台</div></div>
+    </div>
+    <div class="gantt-row" role="row">
+      <div class="gantt-label" role="cell">🏙 市區</div>
+      <div class="gantt-bar-cell" role="cell"><div class="gantt-bar bar-d1">和平公園</div></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"><div class="gantt-bar bar-d3">縮景園・廣島城</div></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+    </div>
+    <div class="gantt-row" role="row">
+      <div class="gantt-label" role="cell">🗺 郊區</div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"><div class="gantt-bar bar-d2">宮島・嚴島</div></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"><div class="gantt-bar bar-d4">大崎下島</div></div>
+      <div class="gantt-bar-cell" role="cell"><div class="gantt-bar bar-d5">尾道</div></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+    </div>
+    <div class="gantt-row" role="row">
+      <div class="gantt-label" role="cell">🎆 夜間</div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"><div class="gantt-bar crit">花火大会 20:00</div></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+      <div class="gantt-bar-cell" role="cell"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ── ITINERARY DAYS ── -->
+<div class="container">
+<section class="section" id="day1">
+  <h2 class="section-title">行程詳情</h2>
+  <p class="section-sub">每日節奏與建議，重點放在體力分配而非景點塞滿</p>
+
+  <!-- DAY 1 -->
+  <div class="day-card d1" id="d1">
+    <div class="day-header">
+      <div class="day-badge" aria-hidden="true">✈️</div>
+      <div class="day-title-wrap">
+        <div class="day-date">DAY 1 · 2026/07/23（週四）</div>
+        <div class="day-title">抵達・廣島市區暖身</div>
+        <div class="day-subtitle">核心原則：絕不跨城，讓身體切換節奏</div>
+      </div>
+      <div class="day-num" aria-hidden="true">01</div>
+    </div>
+    <div class="day-photo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Hiroshima_A-Dome.JPG/1280px-Hiroshima_A-Dome.JPG"
+           alt="廣島和平紀念公園原爆圓頂" loading="lazy">
+    </div>
+    <div class="photo-caption">
+      <span>📷 廣島和平紀念館・原爆圓頂（Genbaku Dome）</span>
+      <a href="https://commons.wikimedia.org/wiki/File:Hiroshima_A-Dome.JPG" target="_blank" rel="noopener">© Wikimedia Commons</a>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:15</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">✈️</div></div>
+        <div class="tl-body">
+          <div class="tl-act">CI112 台北桃園起飛</div>
+          <div class="tl-note">飛行時間約 2 小時 20 分。10:35 抵達廣島機場（HIJ）</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:55</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚌</div></div>
+        <div class="tl-body">
+          <div class="tl-act">機場巴士 → 廣島站新幹線口</div>
+          <div class="tl-note">2 號乘車處，10:55 或 11:05 班次，車程約 45–50 分。單程 ¥1,500</div>
+          <span class="tl-tag">¥1,500／人</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:15</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🏨</div></div>
+        <div class="tl-body">
+          <div class="tl-act">飯店寄放行李・午餐</div>
+          <div class="tl-note">中午不排太滿，先吃廣島燒或本通附近的食堂</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">14:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">☮️</div></div>
+        <div class="tl-body">
+          <div class="tl-act">和平紀念公園・原爆圓頂</div>
+          <div class="tl-note">廣島第一天最合理的選擇，情緒節奏也最完整。步行範圍可含紀念資料館</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">18:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🍜</div></div>
+        <div class="tl-body">
+          <div class="tl-act">晚餐：廣島燒或居酒屋</div>
+          <div class="tl-note">市區第一晚不要拉太晚。可試 八丁堀一帶</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">20:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">♨️</div></div>
+        <div class="tl-body">
+          <div class="tl-act">可選：飯店大浴場／天然溫泉</div>
+          <div class="tl-note">若住 Intergate 或 Super Hotel，第一晚就能安排泡湯放鬆</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card d2" id="day2">
+    <div class="day-header">
+      <div class="day-badge" aria-hidden="true">🦌</div>
+      <div class="day-title-wrap">
+        <div class="day-date">DAY 2 · 2026/07/24（週五）</div>
+        <div class="day-title">宮島・嚴島神社日遊</div>
+        <div class="day-subtitle">彌山攻頂視天氣與體力而定，不強求</div>
+      </div>
+      <div class="day-num" aria-hidden="true">02</div>
+    </div>
+    <div class="day-photo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Itsukushima_Shrine_Torii_seen_from_the_east_corridor_at_low_tide_-_spring_2019.jpg/1280px-Itsukushima_Shrine_Torii_seen_from_the_east_corridor_at_low_tide_-_spring_2019.jpg"
+           alt="嚴島神社大鳥居退潮時從迴廊望去的景色" loading="lazy">
+    </div>
+    <div class="photo-caption">
+      <span>📷 嚴島神社大鳥居，退潮時從東迴廊望去（2019 春）</span>
+      <a href="https://commons.wikimedia.org/wiki/File:Itsukushima_Shrine_Torii_seen_from_the_east_corridor_at_low_tide_-_spring_2019.jpg" target="_blank" rel="noopener">© Wikimedia Commons CC BY 2.0</a>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">08:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚃</div></div>
+        <div class="tl-body">
+          <div class="tl-act">廣島站 → JR 至宮島口</div>
+          <div class="tl-note">效率優先選 JR 山陽本線，車程依班次約 25–30 分</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:40</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">⛴️</div></div>
+        <div class="tl-body">
+          <div class="tl-act">宮島口 → 宮島（JR 渡輪）</div>
+          <div class="tl-note">約 10 分。9:10–16:10 間有「大鳥居航班」，去程搭這段可近距離欣賞大鳥居</div>
+          <span class="tl-tag">¥180／人</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">09:10</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">⛩️</div></div>
+        <div class="tl-body">
+          <div class="tl-act">嚴島神社・表參道・五重塔</div>
+          <div class="tl-note">慢行約 5–7 小時。退潮時可步行至大鳥居腳下</div>
+          <div class="tl-highlight">
+            <div class="tl-highlight-label">彌山攻頂（加分選項）</div>
+            <div class="tl-highlight-text">僅在天氣極好、體力充足時啟動。7/25 有花火夜、7/26 有大崎下島長日，請保留體力。</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">16:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚌</div></div>
+        <div class="tl-body">
+          <div class="tl-act">回程：渡輪 → JR → 廣島市區</div>
+          <div class="tl-note">不必拖到天黑，保留晚餐時間</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">18:30</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🍜</div></div>
+        <div class="tl-body">
+          <div class="tl-act">市區晚餐・散步</div>
+          <div class="tl-note">若昨晚沒泡湯，今晚可補</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card d3" id="day3">
+    <div class="day-header">
+      <div class="day-badge" aria-hidden="true">🎆</div>
+      <div class="day-title-wrap">
+        <div class="day-date">DAY 3 · 2026/07/25（週六）</div>
+        <div class="day-title">市區漫遊・花火大会</div>
+        <div class="day-subtitle">今日核心：準時、清醒、不卡關地抵達會場</div>
+      </div>
+      <div class="day-num" aria-hidden="true">03</div>
+    </div>
+    <div class="day-photo-grid">
+      <div class="photo-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/20100722_Hiroshima_Shukkeien_4358.jpg/1280px-20100722_Hiroshima_Shukkeien_4358.jpg"
+             alt="縮景園日式庭園景色" loading="lazy">
+      </div>
+      <div class="photo-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/100703-F-0938O-012_Fireworks_at_Yokota.jpg/1280px-100703-F-0938O-012_Fireworks_at_Yokota.jpg"
+             alt="日本夏日花火大会夜空煙火" loading="lazy">
+      </div>
+    </div>
+    <div class="photo-caption">
+      <span>📷 左：縮景園 · 右：花火大会イメージ</span>
+      <a href="https://commons.wikimedia.org/wiki/Category:Shukkeien" target="_blank" rel="noopener">© Wikimedia Commons</a>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">09:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🌿</div></div>
+        <div class="tl-body">
+          <div class="tl-act">縮景園</div>
+          <div class="tl-note">4–9 月 09:00–18:00 開放。廣島代表性日式庭園，舒緩悠閒</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">11:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🏯</div></div>
+        <div class="tl-body">
+          <div class="tl-act">廣島城天守閣</div>
+          <div class="tl-note">3–11 月 09:00–18:00 開放</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:30</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">😴</div></div>
+        <div class="tl-body">
+          <div class="tl-act">午餐 + 飯店休息（3 小時）</div>
+          <div class="tl-note">這段休息很重要，為晚上的久站、人潮與回程塞車預留體力</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">16:45</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚋</div></div>
+        <div class="tl-body">
+          <div class="tl-act">廣電 5 號線 → 廣島港</div>
+          <div class="tl-note">廣電 5 號線最快（約 29 分）；1 號線約 44 分。均一票 ¥240。海岸通或廣島港站下車後步行進場</div>
+          <span class="tl-tag">¥240</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">17:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🎡</div></div>
+        <div class="tl-body">
+          <div class="tl-act">會場開場・入場</div>
+          <div class="tl-note">宇品沿岸・宇品波止場公園草地廣場。越早到越好</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">19:20</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🎶</div></div>
+        <div class="tl-body">
+          <div class="tl-act">開幕儀式</div>
+          <div class="tl-note">廣島港宇品沿岸舞台</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">20:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🎆</div></div>
+        <div class="tl-body">
+          <div class="tl-act">廣島みなと 夢 花火大会 開始</div>
+          <div class="tl-note">約 10,000 發，施放至 21:00。地點：廣島港 1 萬噸泊地</div>
+          <div class="tl-highlight">
+            <div class="tl-highlight-label">席位一覽（雙人最推薦）</div>
+            <div class="tl-highlight-text">立見席 ¥1,000 · 管椅席 ¥3,300 · 芝生席 B ¥4,000（另有手續費）</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">21:00+</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚋</div></div>
+        <div class="tl-body">
+          <div class="tl-act">散場・返飯店</div>
+          <div class="tl-note">人潮大，廣電回程一定慢，預留 1–2 小時</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card d4" id="day4">
+    <div class="day-header">
+      <div class="day-badge" aria-hidden="true">⛵</div>
+      <div class="day-title-wrap">
+        <div class="day-date">DAY 4 · 2026/07/26（週日）</div>
+        <div class="day-title">大崎下島・御手洗老街</div>
+        <div class="day-subtitle">全案最需要守時的一天・只帶輕便小包</div>
+      </div>
+      <div class="day-num" aria-hidden="true">04</div>
+    </div>
+    <div class="day-photo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/MitaraiFerryTerminal_Osakishimojima_20151230.jpg/1280px-MitaraiFerryTerminal_Osakishimojima_20151230.jpg"
+           alt="大崎下島御手洗渡輪碼頭" loading="lazy">
+    </div>
+    <div class="photo-caption">
+      <span>📷 大崎下島・御手洗渡輪碼頭，保留江戶時代港口風情（2015）</span>
+      <a href="https://commons.wikimedia.org/wiki/File:MitaraiFerryTerminal_Osakishimojima_20151230.jpg" target="_blank" rel="noopener">© Wikimedia Commons</a>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:30</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚃</div></div>
+        <div class="tl-body">
+          <div class="tl-act">廣島站 → JR 呉線 → 廣站前</div>
+          <div class="tl-note">車程規劃值約 50–60 分。建議 07:52 左右離開廣島</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:55</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚌</div></div>
+        <div class="tl-body">
+          <div class="tl-act">廣站前 → 御手洗港（瀬戸內産交巴士）</div>
+          <div class="tl-note">休日時刻：08:55 出發，10:17 抵達御手洗港。若錯過可搭 10:35 班</div>
+          <div class="tl-highlight">
+            <div class="tl-highlight-label">注意：兩條路線已廢止</div>
+            <div class="tl-highlight-text">「とびしまライナー」2024/03 廢止；竹原—御手洗高速船 2025/03 休止。請走 JR 呉線 + 巴士主線。</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:20</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🏘️</div></div>
+        <div class="tl-body">
+          <div class="tl-act">御手洗老街散步・午餐・咖啡</div>
+          <div class="tl-note">步行尺度剛好，約 5 小時。御手洗是大崎下島最值得看的核心，保留時間充裕探索</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">16:26</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚌</div></div>
+        <div class="tl-body">
+          <div class="tl-act">御手洗港 → 廣站前（巴士）</div>
+          <div class="tl-note">休日時刻：16:26 出發，17:48 抵達廣站前。請勿錯過</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">18:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🍱</div></div>
+        <div class="tl-body">
+          <div class="tl-act">廣站或吳市區簡單晚餐後返廣島</div>
+          <div class="tl-note">廣站往廣島方向晚間列車班次充足</div>
+        </div>
+      </div>
+    </div>
+    <div class="day-note">
+      <strong>行李策略：</strong>大件行李留在廣島飯店，只帶水、帽子、行動電源與輕便雨具。這是本案強烈推薦廣島單基地最重要的實務原因。
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card d5" id="day5">
+    <div class="day-header">
+      <div class="day-badge" aria-hidden="true">🚠</div>
+      <div class="day-title-wrap">
+        <div class="day-date">DAY 5 · 2026/07/27（週一）</div>
+        <div class="day-title">尾道・貓之細道・千光寺</div>
+        <div class="day-subtitle">纜車上、坡道下，尾道最佳步行方式</div>
+      </div>
+      <div class="day-num" aria-hidden="true">05</div>
+    </div>
+    <div class="day-photo-grid">
+      <div class="photo-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/PEAK%2C_the_observation_deck_at_Senkoji_Park.jpg/1280px-PEAK%2C_the_observation_deck_at_Senkoji_Park.jpg"
+             alt="尾道千光寺公園PEAK展望台俯瞰尾道水道" loading="lazy">
+      </div>
+      <div class="photo-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Onomichi_Panorama.jpg/1280px-Onomichi_Panorama.jpg"
+             alt="尾道市全景，尾道水道與山坡寺院群" loading="lazy">
+      </div>
+    </div>
+    <div class="photo-caption">
+      <span>📷 左：千光寺公園 PEAK 展望台 · 右：尾道全景俯瞰</span>
+      <a href="https://commons.wikimedia.org/wiki/Category:Senkoji_Park" target="_blank" rel="noopener">© Wikimedia Commons</a>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">08:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚃</div></div>
+        <div class="tl-body">
+          <div class="tl-act">廣島 → 尾道（JR 山陽本線）</div>
+          <div class="tl-note">班次多但有直通／短區間車混跑，建議出發前 7–10 天用 JR 官方時刻表鎖定。抓單程 1.5 小時保守值</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">09:30</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚠</div></div>
+        <div class="tl-body">
+          <div class="tl-act">纜車上山 → 千光寺公園 PEAK</div>
+          <div class="tl-note">日本遺產尾道官方模型路線：尾道站 → 纜車山麓站 → 千光寺公園 PEAK</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:30</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🐈</div></div>
+        <div class="tl-body">
+          <div class="tl-act">坡道下山：寺町・貓之細道・商店街</div>
+          <div class="tl-note">最符合尾道的步行方式：上山看景，沿坡道與巷弄慢慢下行回港邊</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">12:30</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🍜</div></div>
+        <div class="tl-body">
+          <div class="tl-act">午餐：尾道拉麵</div>
+          <div class="tl-note">尾道是拉麵名城，醬油湯底加豬背脂，不能不試</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">14:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">⚓</div></div>
+        <div class="tl-body">
+          <div class="tl-act">港邊散步・ONOMICHI U2</div>
+          <div class="tl-note">尾道留 6.5–7 小時剛好，喜歡拍照與老城巷弄的話不會無聊</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">17:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚃</div></div>
+        <div class="tl-body">
+          <div class="tl-act">尾道 → 廣島（JR 山陽本線）</div>
+          <div class="tl-note">晚餐可在尾道吃完再回，或回廣島市區吃</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">20:00</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🛏️</div></div>
+        <div class="tl-body">
+          <div class="tl-act">回飯店整裝・早點休息</div>
+          <div class="tl-note">明天是返程日，機場巴士建議搭 08:30–08:50 班</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card d6" id="day6">
+    <div class="day-header">
+      <div class="day-badge" aria-hidden="true">✈️</div>
+      <div class="day-title-wrap">
+        <div class="day-date">DAY 6 · 2026/07/28（週二）</div>
+        <div class="day-title">返程・廣島 → 台北</div>
+        <div class="day-subtitle">CI113 11:35 起飛，建議 09:20 前到機場</div>
+      </div>
+      <div class="day-num" aria-hidden="true">06</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:30</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🍳</div></div>
+        <div class="tl-body">
+          <div class="tl-act">退房・早餐</div>
+          <div class="tl-note">若住 Super Hotel 可享免費早餐，計算好行李與時間</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:30</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">🚌</div></div>
+        <div class="tl-body">
+          <div class="tl-act">廣島站新幹線口 5 號月台 → 機場巴士</div>
+          <div class="tl-note">08:30、08:40、08:50 區間均可。車程約 45–50 分，09:20–09:40 抵達機場，對 11:35 國際線屬舒適餘裕</div>
+          <span class="tl-tag">¥1,500／人</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">11:35</div>
+        <div class="tl-line"><div class="tl-dot" aria-hidden="true">✈️</div></div>
+        <div class="tl-body">
+          <div class="tl-act">CI113 廣島 → 台北桃園起飛</div>
+          <div class="tl-note">飛行約 2 小時 40 分。13:15 抵達桃園</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOTELS ── -->
+<section class="section" id="hotels">
+  <h2 class="section-title">🏨 住宿比較</h2>
+  <p class="section-sub">全程廣島市區 5 晚連住，以下三個方案各有側重</p>
+
+  <div class="hotel-grid">
+    <!-- Hotel 1 -->
+    <div class="hotel-card">
+      <div class="hotel-top">
+        <div class="hotel-badge-row">
+          <span class="hotel-badge badge-blue">最穩・不踩雷</span>
+          <span class="hotel-star">★★★★</span>
+        </div>
+        <div class="hotel-name">ホテルグランヴィア広島</div>
+        <div class="hotel-area">📍 廣島站直結</div>
+        <div class="hotel-price">¥12,600 <span class="hotel-price-unit">起／晚（2人）</span></div>
+        <div class="hotel-divider"></div>
+      </div>
+      <div class="hotel-pros-cons">
+        <div class="pros-cons-title">優點</div>
+        <ul class="pros-list">
+          <li>廣島站直結，JR 呉線、宮島、機場巴士均最方便</li>
+          <li>把所有長距離移動摩擦降到最低</li>
+          <li>進出廣島完全不需要額外路程</li>
+        </ul>
+        <div class="pros-cons-title" style="margin-top:0.75rem">缺點</div>
+        <ul class="cons-list">
+          <li>晚上逛街與居酒屋氣氛不如八丁堀一帶</li>
+        </ul>
+      </div>
+      <div class="hotel-verdict">適合：<strong>交通效率第一</strong>、不想多走路的組合</div>
+    </div>
+
+    <!-- Hotel 2 -->
+    <div class="hotel-card">
+      <div class="hotel-top">
+        <div class="hotel-badge-row">
+          <span class="hotel-badge badge-green">整體體驗最佳</span>
+          <span class="hotel-star">★★★★</span>
+        </div>
+        <div class="hotel-name">ホテルインターゲート広島</div>
+        <div class="hotel-area">📍 廣電八丁堀站步行 3 分</div>
+        <div class="hotel-price">¥13,600 <span class="hotel-price-unit">起／晚（2人）</span></div>
+        <div class="hotel-divider"></div>
+      </div>
+      <div class="hotel-pros-cons">
+        <div class="pros-cons-title">優點</div>
+        <ul class="pros-list">
+          <li>市中心生活機能強，晚餐、逛街、散步均便利</li>
+          <li>去和平公園、花火晚的回程感受佳</li>
+          <li>有大浴場與 Lounge</li>
+        </ul>
+        <div class="pros-cons-title" style="margin-top:0.75rem">缺點</div>
+        <ul class="cons-list">
+          <li>去廣島站搭 JR 或機場巴士多一次市內移動</li>
+        </ul>
+      </div>
+      <div class="hotel-verdict">適合：<strong>「晚上好散步」是第一優先</strong>的人</div>
+    </div>
+
+    <!-- Hotel 3 -->
+    <div class="hotel-card">
+      <div class="hotel-top">
+        <div class="hotel-badge-row">
+          <span class="hotel-badge badge-amber">高 CP 值・有溫泉</span>
+          <span class="hotel-star">★★★</span>
+        </div>
+        <div class="hotel-name">スーパーホテル広島<br>天然温泉・薬研堀通り</div>
+        <div class="hotel-area">📍 胡町站步行約 8 分</div>
+        <div class="hotel-price">¥9,120 <span class="hotel-price-unit">起／晚（2人）</span></div>
+        <div class="hotel-divider"></div>
+      </div>
+      <div class="hotel-pros-cons">
+        <div class="pros-cons-title">優點</div>
+        <ul class="pros-list">
+          <li>天然溫泉「縮景之湯」可每日泡湯</li>
+          <li>免費早餐，價格最友善</li>
+          <li>適合把溫泉體驗直接包進住宿</li>
+        </ul>
+        <div class="pros-cons-title" style="margin-top:0.75rem">缺點</div>
+        <ul class="cons-list">
+          <li>非 JR 站前，去廣島站需多一程</li>
+        </ul>
+      </div>
+      <div class="hotel-verdict">適合：<strong>預算意識強 + 想每天泡湯</strong>的人</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRANSPORT ── -->
+<section class="section" id="transport">
+  <h2 class="section-title">🚃 交通拆解</h2>
+  <p class="section-sub">所有路段均不需預約，票券 Pass 建議不必特別購入</p>
+
+  <div style="overflow-x:auto; border-radius:12px; border:1px solid var(--border);">
+    <table class="transport-table" aria-label="交通路段比較表">
+      <thead>
+        <tr>
+          <th>路段</th>
+          <th>走法</th>
+          <th>費用</th>
+          <th>攜帶大行李</th>
+          <th>備註</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="route-chip">HIJ → 廣島站</span></td>
+          <td>機場巴士 2 號乘車處</td>
+          <td><span class="cost-chip">¥1,500</span></td>
+          <td><span class="ok-chip">✓ 可以</span></td>
+          <td>45–50 分，去程接 10:55/11:05 班</td>
+        </tr>
+        <tr>
+          <td><span class="route-chip">廣島 ↔ 宮島口</span></td>
+          <td>JR 山陽本線</td>
+          <td>依距離</td>
+          <td><span class="ok-chip">✓ 可以</span></td>
+          <td>效率優先選 JR</td>
+        </tr>
+        <tr>
+          <td><span class="route-chip">宮島口 ↔ 宮島</span></td>
+          <td>JR 宮島渡輪</td>
+          <td><span class="cost-chip">¥180</span></td>
+          <td><span class="ok-chip">✓ 可以</span></td>
+          <td>9:10–16:10 大鳥居航班，值得搭去程</td>
+        </tr>
+        <tr>
+          <td><span class="route-chip">廣島 → 煙火會場</span></td>
+          <td>廣電 5 號線（優先）</td>
+          <td><span class="cost-chip">¥240</span></td>
+          <td><span class="no-chip">✗ 不建議</span></td>
+          <td>5 號線約 29 分；1 號線約 44 分</td>
+        </tr>
+        <tr>
+          <td><span class="route-chip">廣島 ↔ 廣站前</span></td>
+          <td>JR 呉線</td>
+          <td>依距離</td>
+          <td><span class="no-chip">✗ 不建議</span></td>
+          <td>大崎下島日請只帶小包</td>
+        </tr>
+        <tr>
+          <td><span class="route-chip">廣站前 ↔ 御手洗港</span></td>
+          <td>瀬戸內産交巴士</td>
+          <td>依路線</td>
+          <td><span class="no-chip">✗ 不建議</span></td>
+          <td>去：08:55→10:17；回：16:26→17:48（休日）</td>
+        </tr>
+        <tr>
+          <td><span class="route-chip">廣島 ↔ 尾道</span></td>
+          <td>JR 山陽本線</td>
+          <td>依距離</td>
+          <td><span class="ok-chip">✓ 可以</span></td>
+          <td>抓單程 1.5 小時保守值，出發前再鎖班次</td>
+        </tr>
+        <tr>
+          <td><span class="route-chip">廣島站 → HIJ</span></td>
+          <td>機場巴士 5 號月台</td>
+          <td><span class="cost-chip">¥1,500</span></td>
+          <td><span class="ok-chip">✓ 可以</span></td>
+          <td>搭 08:30–08:50，09:20–09:40 到機場</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── BOOKING PRIORITY ── -->
+<section class="section" id="booking">
+  <h2 class="section-title">📋 預訂優先順序</h2>
+  <p class="section-sub">越前面越急，第一項今日截止</p>
+
+  <div class="priority-list">
+    <div class="priority-card p1" role="listitem">
+      <div class="priority-num" aria-label="第一優先">1</div>
+      <div>
+        <div class="priority-title">🎆 花火席位・個人協贊席</div>
+        <div class="priority-desc">廣島みなと夢花火大会第一輪網路募集<strong>今日（6/13）23:59 截止</strong>。對雙人自由行最推薦：立見席 ¥1,000、管椅席 ¥3,300、芝生席 B ¥4,000（另有手續費）。若錯過需等 6/29 第二輪。</div>
+      </div>
+      <span class="urgency-badge urgency-now">立即處理</span>
+    </div>
+    <div class="priority-card p2" role="listitem">
+      <div class="priority-num" aria-label="第二優先">2</div>
+      <div>
+        <div class="priority-title">✈️ 華航 CI112/CI113 機票</div>
+        <div class="priority-desc">7/23（週四）去程、7/28（週二）回程均在官方運行日。直飛班次不是多班次航線，越晚買座位與票價選擇越差。觀測價：TWD 13,244 起（暑假固定日請以官網即時售價為準）。</div>
+      </div>
+      <span class="urgency-badge urgency-soon">盡快訂</span>
+    </div>
+    <div class="priority-card p3" role="listitem">
+      <div class="priority-num" aria-label="第三優先">3</div>
+      <div>
+        <div class="priority-title">🏨 廣島市區飯店 5 晚連住</div>
+        <div class="priority-desc">暑假週末房況先緊後鬆，早鎖定才有餘裕。先確定主飯店，再考慮是否最後一晚改住尾道（目前不建議）。三個選項：グランヴィア（最穩）/ インターゲート（最佳體驗）/ Super Hotel（溫泉高 CP）。</div>
+      </div>
+      <span class="urgency-badge urgency-after">本週內</span>
+    </div>
+    <div class="priority-card p4" role="listitem">
+      <div class="priority-num" aria-label="第四優先">4</div>
+      <div>
+        <div class="priority-title">🚃 JR 班次確認</div>
+        <div class="priority-desc">宮島與尾道均不需提早買票，但建議出發前 7–10 天用 JR 官方時刻表把「要搭的那幾班」截圖存好，尤其大崎下島的呉線與巴士銜接時刻。</div>
+      </div>
+      <span class="urgency-badge urgency-later">出發前 1 週</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── BUDGET ── -->
+<section class="section" id="budget">
+  <h2 class="section-title">💴 費用框架</h2>
+  <p class="section-sub">僅列入有官方或高可信來源的成本，未確認項目不硬估</p>
+
+  <div class="budget-grid">
+    <div class="budget-card">
+      <div class="budget-icon" aria-hidden="true">✈️</div>
+      <div class="budget-label">來回機票（2人）</div>
+      <div class="budget-amount">TWD 13,244+</div>
+      <div class="budget-note">觀測價，請以官網即時售價為準</div>
+    </div>
+    <div class="budget-card">
+      <div class="budget-icon" aria-hidden="true">🏨</div>
+      <div class="budget-label">住宿 5 晚（2人房）</div>
+      <div class="budget-amount">¥9,120–16,700</div>
+      <div class="budget-note">依飯店選擇，每晚起跳價</div>
+    </div>
+    <div class="budget-card">
+      <div class="budget-icon" aria-hidden="true">🚌</div>
+      <div class="budget-label">機場巴士（來回）</div>
+      <div class="budget-amount">¥3,000</div>
+      <div class="budget-note">¥1,500 × 2 趟（每人）</div>
+    </div>
+    <div class="budget-card">
+      <div class="budget-icon" aria-hidden="true">⛴️</div>
+      <div class="budget-label">宮島渡輪（來回）</div>
+      <div class="budget-amount">¥360</div>
+      <div class="budget-note">¥180 × 2（每人）</div>
+    </div>
+    <div class="budget-card">
+      <div class="budget-icon" aria-hidden="true">🎆</div>
+      <div class="budget-label">花火席位（2人）</div>
+      <div class="budget-amount">¥2,000–8,000</div>
+      <div class="budget-note">依席種（立見席到芝生席），另加手續費</div>
+    </div>
+    <div class="budget-card">
+      <div class="budget-icon" aria-hidden="true">🎌</div>
+      <div class="budget-label">市內交通（彈性）</div>
+      <div class="budget-amount">當零用金處理</div>
+      <div class="budget-note">廣電、JR 局段票依日估算</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RISK ── -->
+<section class="section" id="risk">
+  <h2 class="section-title">⛅ 風險與備案</h2>
+  <p class="section-sub">唯一不能動的是 7/25 花火，其餘均可彈性調整</p>
+
+  <div class="risk-grid">
+    <div class="risk-card">
+      <div class="risk-title">☔ 下雨・酷熱調整</div>
+      <div class="risk-body">
+        宮島與尾道互換彈性最高——若 7/24 大雨，可與 7/27 對調，不傷筋動骨。
+        <strong>大崎下島（7/26）不建議輕易調換</strong>，因交通銜接依賴固定時刻表。
+      </div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">🚫 花火取消處理</div>
+      <div class="risk-body">
+        官方明訂：<strong>雨天照常施放，但若因颱風等因素無法舉辦，直接取消、無延後日。</strong>
+        備案：7/25 晚改為宇品港夜景 + 市區晚餐，或直接作為完整休息夜。
+      </div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">🚌 錯過大崎下島巴士</div>
+      <div class="risk-body">
+        廣站前到御手洗港休日時刻除 08:55 外，還有 <strong>10:35、11:25、12:25、13:55</strong> 等班次。
+        只需保留 <strong>16:26 回程班</strong>作為標準收線，不必強求第一班。
+      </div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">🧳 行李策略</div>
+      <div class="risk-body">
+        廣島單基地的最大優勢：<strong>大件行李永遠留在飯店。</strong>
+        大崎下島日只背輕便小包（水、帽子、行動電源、雨具），直接減少轉巴士與散場時的體力消耗。
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="footer" role="contentinfo">
+  <div><strong>2026 廣島六日行</strong> · 7/23–7/28</div>
+  <div style="margin-top:0.4rem">CI112 TPE→HIJ &nbsp;|&nbsp; 廣島市區單基地 &nbsp;|&nbsp; CI113 HIJ→TPE</div>
+  <div style="margin-top:0.75rem; font-size:0.72rem; opacity:0.6;">
+    資訊截止日 2026/06/13 · 票價與班次請出發前以官網為準 · 祝旅途愉快 🌸
+  </div>
+</footer>
+
+<script>
+// Smooth highlight active nav on scroll
+const sections = document.querySelectorAll('section[id], div[id="hero"]');
+const navLinks = document.querySelectorAll('.topnav a[href^="#"]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.style.borderBottomColor = 'transparent');
+      const link = document.querySelector(`.topnav a[href="#${e.target.id}"]`);
+      if (link) { link.style.borderBottomColor = 'var(--sand)'; link.style.color = 'var(--sand)'; }
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
